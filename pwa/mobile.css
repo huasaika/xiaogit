@@ -1,0 +1,30 @@
+/* Pages-only progressive enhancements; the embedded desktop/agent versions remain unchanged. */
+#pwaInstall, #pwaUpdate { min-height: 40px; color: var(--red); font-size: 13px; font-weight: 650; }
+#pwaInstall[hidden], #pwaUpdate[hidden], #pwaStatus[hidden] { display: none !important; }
+#pwaStatus { position: fixed; z-index: 6; bottom: 16px; left: 50%; transform: translateX(-50%); width: max-content; max-width: 92vw; background: #202027; color: white; padding: 8px 14px; border-radius: 15px; font-size: 12px; text-align: center; pointer-events: none; }
+@media (max-width: 650px) {
+  :root { --mobile-header: calc(106px + env(safe-area-inset-top)); --mobile-nav: calc(62px + env(safe-area-inset-bottom)); }
+  header { height: var(--mobile-header); display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: 44px 42px; align-content: center; padding: calc(5px + env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) 5px max(12px, env(safe-area-inset-left)); gap: 5px 8px; }
+  header .logo svg { width: 115px; }
+  header form { grid-column: 1 / -1; grid-row: 2; width: 100%; height: 42px; padding: 0 10px 0 14px; }
+  header form input { font-size: 16px; }
+  header .account { grid-column: 2; grid-row: 1; gap: 2px; }
+  header .account .avatar { display: flex; width: 36px; height: 36px; font-size: 20px; }
+  header .account button { min-height: 40px; min-width: 40px; }
+  aside { z-index: 5; top: auto; bottom: 0; left: 0; right: 0; width: 100%; height: var(--mobile-nav); flex-direction: row; gap: 0; padding: 2px max(4px, env(safe-area-inset-right)) env(safe-area-inset-bottom) max(4px, env(safe-area-inset-left)); background: #fff; border-top: 1px solid #eee; overflow-x: auto; overflow-y: hidden; }
+  aside > :not(button) { display: none; }
+  aside button { flex: 1 0 62px; min-height: 54px; padding: 6px 3px; gap: 3px; flex-direction: column; justify-content: center; font-size: 11px; border-radius: 12px; }
+  aside button svg { width: 20px; height: 20px; }
+  main { margin: 0; min-width: 0; padding: var(--mobile-header) max(12px, env(safe-area-inset-right)) calc(var(--mobile-nav) + 24px) max(12px, env(safe-area-inset-left)); }
+  .tabs { height: auto; flex-wrap: wrap; gap: 4px; padding: 7px 0 10px; }
+  .tabs button { font-size: 14px; padding: 8px 11px; min-height: 40px; }
+  .cover .dots { opacity: 1; }
+  .meta button, .actions button { min-height: 40px; min-width: 40px; }
+  .info .actions { flex-wrap: wrap; }
+  .info input, .info textarea, .panel input:not([type=range]), .panel textarea, .ai textarea { font-size: 16px; }
+  dialog:not(#guide) { width: 95vw; max-width: 95vw; height: min(88dvh, 740px); }
+  :is(#notice, #erase, #share) { height: auto !important; max-height: 87dvh; }
+  .detail { grid-template-rows: minmax(120px, 35%) minmax(0, 1fr); }
+  #pwaStatus { bottom: calc(var(--mobile-nav) + 5px); }
+  #toast { bottom: calc(var(--mobile-nav) + 20px); }
+}

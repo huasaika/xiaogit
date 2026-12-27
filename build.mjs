@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import { createHash } from "node:crypto";
 const read = path => fs.readFileSync(path, "utf8");
 const script = `
 ${read("github.mjs")}
@@ -26,3 +27,29 @@ const notice = html.split('<h2 id="noticeTitle">')[1].split('<div class="prefs" 
   .replace(/<a href="([^"]+)"[^>]*>([^<]+)<\/a>/g, "[$2]($1)")
   .replace(/<[^>]*>/g, "").split("\n").map(line => line.trim()).filter(Boolean);
 fs.writeFileSync("NOTICE.md", "# "+notice.join("\n\n")+"\n");
+
+// GitHub Pages PWA: preserve the original self-contained plugin document above.
+const pwaHtml = html
+  .replace('initial-scale=1"', 'initial-scale=1, viewport-fit=cover"')
+  .replace('</head>', `<meta name="theme-color" content="#ffffff">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="icon" type="image/png" href="./icons/icon-192.png">
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <style>${read("pwa/mobile.css")}</style>
+  </head>`)
+  .replace('<div class="account">', `<div class="account">
+    <button id="pwaInstall" type="button" hidden>安装</button>
+    <button id="pwaUpdate" type="button" hidden>更新</button>`)
+  .replace('</body>', `<div id="pwaStatus" role="status" hidden></div>
+    <script src="./pwa.js" defer></script>
+  </body>`);
+fs.writeFileSync("docs/index.html", pwaHtml+"\n<!--\n"+licenses+"\n-->\n");
+fs.copyFileSync("pwa/manifest.webmanifest", "docs/manifest.webmanifest");
+fs.copyFileSync("pwa/pwa.js", "docs/pwa.js");
+fs.cpSync("pwa/icons", "docs/icons", { recursive: true });
+const precache = ["index.html", "manifest.webmanifest", "pwa.js", ...fs.readdirSync("docs/icons").sort().map(x => "icons/"+x)];
+const hash = createHash("sha256");
+for (const path of precache) hash.update(path).update(fs.readFileSync("docs/"+path));
+hash.update(read("pwa/sw.js"));
+fs.writeFileSync("docs/sw.js", read("pwa/sw.js").replace("__BUILD_HASH__", hash.digest("hex").slice(0,16)));
