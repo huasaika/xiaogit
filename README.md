@@ -1,19 +1,53 @@
-# 小Git书 · RED.git（非官方 PWA）
+# 小Git书 PWA（非官方）
+
+在手机上像使用 App 一样浏览 GitHub 开源项目，支持推荐、收藏和自定义标签。
+
+## 📱 手机安装（无需下载 APK）
+
+### [点击这里打开小Git书](https://huasaika.github.io/xiaogit/)
+
+`https://huasaika.github.io/xiaogit/`
+
+### Android（小米、华为、三星等）
+
+1. **用 Chrome 浏览器打开上方网址**，不要停留在 GitHub App 或其他 App 的内嵌网页中。如有「在 Chrome 浏览器中打开」，先点击它。
+2. 点击 Chrome 右上角的 **⋮** 菜单。
+3. 选择 **「安装并创建快捷方式」→「安装」**（部分版本直接显示「安装应用」）。
+4. 等待安装结束，返回手机桌面或应用列表，找到小Git书图标，直接打开。
+
+> 注意：不要点「下载」箭头，也不要选择「创建快捷方式」代替「安装」。下载网页不会生成独立 App。安装后通常不显示浏览器地址栏。
+
+### iPhone / iPad
+
+1. 用 **Safari** 打开上方网址。
+2. 点击分享按钮，选择 **「添加到主屏幕」**。
+3. 如果看到「作为网页 App 打开」选项，将其开启，然后点击「添加」。
+4. 返回主屏幕，点击小Git书图标。
+
+### 安装遇到问题？
+
+- 点击安装后，若桌面没有图标，请先等待安装完成，再检查应用列表。
+- 如果还是无法安装，使用 Chrome 打开 [安装诊断页面](https://huasaika.github.io/xiaogit/pwa-check.html)，检查安装状态与配置。
+- 无需清除浏览器数据；清除站点数据可能删除收藏和历史记录。
+
+已在 Android 小米手机上实际验证独立应用安装成功。iOS 安装步骤依据 [Apple 官方说明](https://support.apple.com/zh-cn/guide/iphone/iphea86e5236/ios)，尚未进行实机验证。
+
+## 关于本版本
 
 > 本仓库是 [bigww41/xiaogit](https://github.com/bigww41/xiaogit) 的非官方 PWA 独立分支，由 huasaika 维护，不代表原作者或官方发布。原项目采用 MIT 开源协议，保留原作者署名及许可。
->
-> **[打开非官方 PWA 版](https://huasaika.github.io/xiaogit/)** · [原作者官网](https://bigww41.github.io/xiaogit/) · [PWA 使用说明](PWA.md)
 
-[原版小Git书](https://bigww41.github.io/xiaogit/) · [下载安装包](https://github.com/bigww41/xiaogit/releases/latest) · [交给 AI 安装](INSTALL.md)
+[原作者官网](https://bigww41.github.io/xiaogit/) · [PWA 技术及部署说明](PWA.md)
 
-浏览 GitHub 开源项目，按兴趣探索、收藏、创建自己的标签与热榜。
+## 电脑及原版插件使用方式（可选）
+
+以下为原项目提供的其他入口，**手机安装 PWA 不需要执行这些步骤**。
 
 | 入口 | 使用方法 |
 | --- | --- |
-| 网页版 | 打开上方非官方 PWA 链接，或下载 docs/index.html 在浏览器中打开 |
-| DeepSeek Harness | 解压 dsh-xiaogit.zip，添加含 package.json 的插件目录，重启后点侧栏「小Git书」 |
-| WorkBuddy | 导入 workbuddy-xiaogit.zip 解压后的插件目录，或导入 xiaogit-skill.zip 内的技能，说「打开小Git书」 |
-| 本地服务 | 按 [安装步骤](INSTALL.md) 启动，可交给电脑上的 AI 执行 |
+| 电脑网页版 | [直接打开小Git书 PWA](https://huasaika.github.io/xiaogit/) |
+| DeepSeek Harness | 从[原项目 Releases](https://github.com/bigww41/xiaogit/releases/latest)获取 dsh-xiaogit.zip，解压后添加含 package.json 的插件目录，重启后点侧栏「小Git书」 |
+| WorkBuddy | 从[原项目 Releases](https://github.com/bigww41/xiaogit/releases/latest)获取 workbuddy-xiaogit.zip 或 xiaogit-skill.zip，按插件或技能方式导入 |
+| 本地服务 | 按[原项目安装步骤](INSTALL.md)启动，可交给电脑上的 AI 执行 |
 
 DSH 面板嵌入线上站点，需要能访问 GitHub Pages。WorkBuddy 优先使用内置浏览器，也可以预览随包附带的 HTML。宿主未提供自动预览工具时，点击返回的文件链接打开。
 
