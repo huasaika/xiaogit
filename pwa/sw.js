@@ -4,7 +4,7 @@ const CACHE = PREFIX + '__BUILD_HASH__';
 const absolute = path => new URL(path, self.registration.scope).href;
 const SHELL = absolute('index.html');
 const STATIC = [
-  'index.html', 'pwa.js', 'manifest.webmanifest',
+  'index.html', 'pwa.js', 'manifest.webmanifest', 'manifest-v2.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png',
   'icons/apple-touch-icon.png'
 ].map(absolute);

@@ -9,10 +9,16 @@ const read = p => fs.readFileSync(p);
 const text = p => read(p).toString();
 const manifest = JSON.parse(text('docs/manifest.webmanifest'));
 const scope = 'https://example.github.io/xiaogit/';
-const assets = ['index.html', 'pwa.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png'];
+const assets = ['index.html', 'pwa.js', 'manifest.webmanifest', 'manifest-v2.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png'];
 
 test('Pages manifest and icons are relative, complete and correctly sized', () => {
-  assert.equal(manifest.id, './');
+  assert.equal(manifest.id, '/xiaogit/');
+  const manifestUrl = new URL('manifest-v2.webmanifest', scope);
+  const start = new URL(manifest.start_url, manifestUrl);
+  assert.equal(new URL(manifest.id, start.origin).href, scope);
+  assert.equal(start.href, scope);
+  assert.equal(new URL(manifest.scope, manifestUrl).href, scope);
+  assert.deepEqual(JSON.parse(text('docs/manifest-v2.webmanifest')), manifest);
   assert.equal(manifest.start_url, './');
   assert.equal(manifest.scope, './');
   assert.equal(manifest.display, 'standalone');
@@ -25,13 +31,13 @@ test('Pages manifest and icons are relative, complete and correctly sized', () =
   }
   assert(manifest.icons.some(i=>i.purpose==='maskable'));
   for(const asset of assets) assert(fs.existsSync('docs/'+asset),asset);
-  assert.match(text('docs/index.html'),/href="\.\/manifest\.webmanifest"/);
+  assert.match(text('docs/index.html'),/href="\.\/manifest-v2\.webmanifest"/);
   assert.match(text('docs/index.html'),/src="\.\/pwa\.js"/);
   assert.doesNotMatch(text('workbuddy/skills/xiaogit/xiaogit.html'),/pwaInstall|manifest\.webmanifest/);
 });
 test('build hash depends on every shell asset and worker template',()=>{
  const hash=createHash('sha256');
- for(const p of ['index.html','manifest.webmanifest','pwa.js',...fs.readdirSync('docs/icons').sort().map(x=>'icons/'+x)]) hash.update(p).update(read('docs/'+p));
+ for(const p of ['index.html','manifest.webmanifest','manifest-v2.webmanifest','pwa.js',...fs.readdirSync('docs/icons').sort().map(x=>'icons/'+x)]) hash.update(p).update(read('docs/'+p));
  hash.update(text('pwa/sw.js'));
  assert(text('docs/sw.js').includes(hash.digest('hex').slice(0,16)));
  assert(!text('docs/sw.js').includes('__BUILD_HASH__'));
@@ -76,6 +82,7 @@ test('offline application shell is served and sensitive/dynamic requests bypass 
  assert.equal(await h.dispatch('fetch',{request:h.request('./',{mode:'navigate'})}),'cached:'+scope+'index.html');
  assert.equal(await h.dispatch('fetch',{request:h.request('index.html',{mode:'navigate'})}),'cached:'+scope+'index.html');
  assert.equal(await h.dispatch('fetch',{request:h.request('icons/icon-192.png')}),'cached:'+scope+'icons/icon-192.png');
+ assert.equal(await h.dispatch('fetch',{request:h.request('manifest-v2.webmanifest')}),'cached:'+scope+'manifest-v2.webmanifest');
  for(const request of [
   h.request('https://api.github.com/search/repositories?q=private'),
   h.request('https://api.deepseek.com/chat/completions',{method:'POST'}),

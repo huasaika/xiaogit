@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>小Git书 · PWA 安装检测</title>
+<link rel="manifest" href="./manifest-v2.webmanifest">
+<link rel="icon" href="./icons/icon-192.png">
+<style>
+body{font:16px/1.6 system-ui,sans-serif;color:#24242a;margin:0 auto;max-width:620px;padding:24px}
+h1{font-size:22px;margin:0 0 16px}p{color:#555}
+ul{padding:0;list-style:none}li{padding:10px 0;border-bottom:1px solid #e8e8e8;overflow-wrap:anywhere}
+button,a{font:inherit}button{background:#d92448;border:0;border-radius:12px;color:white;padding:12px 18px}
+button:disabled{opacity:.5}a{color:#ba1740}small{display:block;color:#666}
+</style>
+</head>
+<body>
+<h1>小Git书 · 安装检测</h1>
+<p>本页只检查浏览器和本站的公开安装资源，不收集个人数据。非官方 PWA。</p>
+<ul id="checks"></ul>
+<p id="result" role="status">等待 Chrome 提供独立应用安装入口…</p>
+<button id="install" disabled>安装小Git书</button>
+<p><a href="./?install=2">打开小Git书新版</a></p>
+<small>如果显示安装请求已接受但桌面没有图标，说明请求已交给 Chrome/Android，仍需确认实际安装结果。</small>
+<script>
+const checks=document.querySelector('#checks'), result=document.querySelector('#result'), button=document.querySelector('#install');
+function line(label,value){const li=document.createElement('li');li.textContent=label+'：'+value;checks.append(li)}
+let prompt;
+window.addEventListener('beforeinstallprompt',e=>{
+ e.preventDefault();prompt=e;button.disabled=false;
+ result.textContent='Chrome 已提供独立应用安装入口。';
+});
+window.addEventListener('appinstalled',()=>{
+ button.disabled=true;result.textContent='Chrome 报告已安装，请检查桌面或应用管理。';
+});
+button.addEventListener('click',async()=>{
+ if(!prompt)return;
+ const current=prompt;prompt=null;button.disabled=true;
+ try{await current.prompt();const choice=await current.userChoice;
+ result.textContent=choice.outcome==='accepted'?'安装请求已接受，请等待 Chrome 完成安装。':'安装已取消。';
+ }catch(e){result.textContent='安装入口异常：'+e.message}
+});
+(async()=>{
+ line('安全页面',isSecureContext?'通过':'未通过');
+ try{
+  const url=new URL('./manifest-v2.webmanifest',location.href);
+  const response=await fetch(url,{cache:'no-store',credentials:'omit'});
+  line('Manifest HTTP',response.status+' · '+(response.headers.get('content-type')||'未知'));
+  if(!response.ok)throw Error('Manifest HTTP '+response.status);
+  const m=await response.json(),start=new URL(m.start_url,url),scope=new URL(m.scope,url);
+  const id=new URL(m.id,start.origin);
+  line('应用 ID',id.href);line('启动地址',start.href);line('作用域',scope.href);
+  for(const icon of m.icons){
+   try{
+    const img=new Image();img.src=new URL(icon.src,url).href;await img.decode();
+    line('图标 '+icon.sizes,img.naturalWidth+'×'+img.naturalHeight+' · 正常');
+   }catch(e){line('图标 '+icon.sizes,'加载失败')}
+  }
+ }catch(e){line('Manifest 检测','失败：'+e.message)}
+ if('serviceWorker'in navigator){
+  try{
+   const r=await navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'});
+   line('Service Worker',r.active?'已激活':r.waiting?'等待更新':r.installing?'安装中':'未激活');
+   line('当前页面控制',navigator.serviceWorker.controller?'是':'否（首次访问可能需要刷新）');
+  }catch(e){line('Service Worker','注册失败：'+e.message)}
+ }else line('Service Worker','浏览器不支持')
+ line('独立窗口',matchMedia('(display-mode: standalone)').matches?'是':'否');
+})();
+</script>
+</body></html>

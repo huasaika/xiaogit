@@ -31,3 +31,7 @@ iOS Safari：分享 → 添加到主屏幕。设备、浏览器、系统版本�
 - 浏览器显示安装入口，安装后独立启动。
 - 在线加载结束后关网，重新启动应用，查看精选和本机收藏；确认离线状态提示。
 - 新版部署后查看更新按钮，激活新版；原本机收藏不丢失。
+
+## Android 安装排查
+
+GitHub Pages 的项目路径为 `/xiaogit/`；Manifest 的 ID 明确设为 `/xiaogit/`（ID 按 origin 解析，不同于 start_url、scope）。新版应用使用 `manifest-v2.webmanifest`，避免旧 Service Worker 返回之前的清单。其他路径部署时需要调整 ID 并重新构建。若安装请求后没有图标，打开 [安装检测](https://huasaika.github.io/xiaogit/pwa-check.html)，检查线上清单、图标和 Service Worker。安装请求被接受不等于 WebAPK 已安装。

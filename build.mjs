@@ -37,7 +37,7 @@ const pwaHtml = html
   .replace('<a href="https://github.com/bigww41/xiaogit/issues/new" target="_blank" rel="noopener noreferrer">内容举报与反馈</a>', '<a href="https://github.com/huasaika/xiaogit" target="_blank" rel="noopener noreferrer">本 PWA 分支</a>')
   .replace('initial-scale=1"', 'initial-scale=1, viewport-fit=cover"')
   .replace('</head>', `<meta name="theme-color" content="#ffffff">
-    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="manifest" href="./manifest-v2.webmanifest">
     <link rel="icon" type="image/png" href="./icons/icon-192.png">
     <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -51,9 +51,12 @@ const pwaHtml = html
   </body>`);
 fs.writeFileSync("docs/index.html", pwaHtml+"\n<!--\n"+licenses+"\n-->\n");
 fs.copyFileSync("pwa/manifest.webmanifest", "docs/manifest.webmanifest");
+// New manifest URL bypasses a v1 service worker still serving the old identity.
+fs.copyFileSync("pwa/manifest.webmanifest", "docs/manifest-v2.webmanifest");
+fs.copyFileSync("pwa/check.html", "docs/pwa-check.html");
 fs.copyFileSync("pwa/pwa.js", "docs/pwa.js");
 fs.cpSync("pwa/icons", "docs/icons", { recursive: true });
-const precache = ["index.html", "manifest.webmanifest", "pwa.js", ...fs.readdirSync("docs/icons").sort().map(x => "icons/"+x)];
+const precache = ["index.html", "manifest.webmanifest", "manifest-v2.webmanifest", "pwa.js", ...fs.readdirSync("docs/icons").sort().map(x => "icons/"+x)];
 const hash = createHash("sha256");
 for (const path of precache) hash.update(path).update(fs.readFileSync("docs/"+path));
 hash.update(read("pwa/sw.js"));
