@@ -1,11 +1,13 @@
 /* Pages-only progressive enhancements; the embedded desktop/agent versions remain unchanged. */
+header .logo { flex-direction: column; align-items: flex-start; gap: 1px; }
+.pwa-unofficial { color: #6b6b75; font-size: 11px; line-height: 13px; font-weight: 500; letter-spacing: 0; white-space: nowrap; }
 #pwaInstall, #pwaUpdate { min-height: 40px; color: var(--red); font-size: 13px; font-weight: 650; }
 #pwaInstall[hidden], #pwaUpdate[hidden], #pwaStatus[hidden] { display: none !important; }
 #pwaStatus { position: fixed; z-index: 6; bottom: 16px; left: 50%; transform: translateX(-50%); width: max-content; max-width: 92vw; background: #202027; color: white; padding: 8px 14px; border-radius: 15px; font-size: 12px; text-align: center; pointer-events: none; }
 @media (max-width: 650px) {
   :root { --mobile-header: calc(106px + env(safe-area-inset-top)); --mobile-nav: calc(62px + env(safe-area-inset-bottom)); }
   header { height: var(--mobile-header); display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: 44px 42px; align-content: center; padding: calc(5px + env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) 5px max(12px, env(safe-area-inset-left)); gap: 5px 8px; }
-  header .logo svg { width: 115px; }
+  header .logo svg { width: 100px; height: 30px; }
   header form { grid-column: 1 / -1; grid-row: 2; width: 100%; height: 42px; padding: 0 10px 0 14px; }
   header form input { font-size: 16px; }
   header .account { grid-column: 2; grid-row: 1; gap: 2px; }

@@ -129,3 +129,12 @@ test('install and update buttons progressively enhance the existing page', async
  assert.equal(posted,'SKIP_WAITING');
  swEvents.controllerchange();assert.equal(reloaded,1);
 });
+
+test('the Pages release clearly identifies itself as an unofficial derivative', () => {
+  const html = text('docs/index.html');
+  assert.match(html, /class="pwa-unofficial">非官方 PWA/);
+  assert.match(html, /这是非官方小Git书 PWA 独立分支，由 huasaika 维护/);
+  assert.match(html, /本版本不是原作者的官方发布，也不代表原作者/);
+  assert.match(text('README.md'), /非官方 PWA 独立分支/);
+  assert.doesNotMatch(text('workbuddy/skills/xiaogit/xiaogit.html'), /class="pwa-unofficial"/);
+});

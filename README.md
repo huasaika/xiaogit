@@ -1,12 +1,16 @@
-# 小Git书 · RED.git
+# 小Git书 · RED.git（非官方 PWA）
 
-[直接打开小Git书](https://bigww41.github.io/xiaogit/) · [下载安装包](https://github.com/bigww41/xiaogit/releases/latest) · [交给 AI 安装](INSTALL.md)
+> 本仓库是 [bigww41/xiaogit](https://github.com/bigww41/xiaogit) 的非官方 PWA 独立分支，由 huasaika 维护，不代表原作者或官方发布。原项目采用 MIT 开源协议，保留原作者署名及许可。
+>
+> **[打开非官方 PWA 版](https://huasaika.github.io/xiaogit/)** · [原作者官网](https://bigww41.github.io/xiaogit/) · [PWA 使用说明](PWA.md)
+
+[原版小Git书](https://bigww41.github.io/xiaogit/) · [下载安装包](https://github.com/bigww41/xiaogit/releases/latest) · [交给 AI 安装](INSTALL.md)
 
 浏览 GitHub 开源项目，按兴趣探索、收藏、创建自己的标签与热榜。
 
 | 入口 | 使用方法 |
 | --- | --- |
-| 网页版 | 打开上面的链接，或下载 docs/index.html 在浏览器中打开 |
+| 网页版 | 打开上方非官方 PWA 链接，或下载 docs/index.html 在浏览器中打开 |
 | DeepSeek Harness | 解压 dsh-xiaogit.zip，添加含 package.json 的插件目录，重启后点侧栏「小Git书」 |
 | WorkBuddy | 导入 workbuddy-xiaogit.zip 解压后的插件目录，或导入 xiaogit-skill.zip 内的技能，说「打开小Git书」 |
 | 本地服务 | 按 [安装步骤](INSTALL.md) 启动，可交给电脑上的 AI 执行 |

@@ -30,6 +30,11 @@ fs.writeFileSync("NOTICE.md", "# "+notice.join("\n\n")+"\n");
 
 // GitHub Pages PWA: preserve the original self-contained plugin document above.
 const pwaHtml = html
+  .replace('<title>小Git书 · 发现开源好物</title>', '<title>小Git书 · 非官方 PWA 版本</title>')
+  .replace('aria-label="小Git书首页"', 'aria-label="小Git书非官方 PWA 首页"')
+  .replace('</svg>\n      </a>', '</svg>\n        <span class="pwa-unofficial">非官方 PWA</span>\n      </a>')
+  .replace('小Git书由 bigww41 维护，用于发现公开的 GitHub 项目。', '这是非官方小Git书 PWA 独立分支，由 huasaika 维护。原项目由 <a href="https://github.com/bigww41/xiaogit" target="_blank" rel="noopener noreferrer">bigww41/xiaogit</a> 维护，采用 MIT 开源协议。本版本不是原作者的官方发布，也不代表原作者。')
+  .replace('<a href="https://github.com/bigww41/xiaogit/issues/new" target="_blank" rel="noopener noreferrer">内容举报与反馈</a>', '<a href="https://github.com/huasaika/xiaogit" target="_blank" rel="noopener noreferrer">本 PWA 分支</a>')
   .replace('initial-scale=1"', 'initial-scale=1, viewport-fit=cover"')
   .replace('</head>', `<meta name="theme-color" content="#ffffff">
     <link rel="manifest" href="./manifest.webmanifest">
